@@ -581,7 +581,8 @@ static void read_conn(int i)
             if (worker_hello(i, line) < 0)
                 drop(i);
         } else {
-            c->kind = CLIENT;
+            c->kind = CLIENT; /* its first line is a request, not WORKER K */
+            say("client connected");
             client_request(i, line);
         }
     }
